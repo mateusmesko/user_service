@@ -21,9 +21,21 @@ public class JwtService {
     public String generateToken(User user) {
         return Jwts.builder()
                 .subject(user.getUsername())
+
+                // 🔥 NOVO: informações extras (claims)
+                .claim("role", user.getRole())
+                .claim("userId", user.getId())
+
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + props.expiration()))
-                .signWith(Keys.hmacShaKeyFor(props.secret().getBytes(StandardCharsets.UTF_8)))
+                .expiration(new Date(
+                        System.currentTimeMillis() + props.expiration()
+                ))
+
+                .signWith(
+                        Keys.hmacShaKeyFor(
+                                props.secret().getBytes(StandardCharsets.UTF_8)
+                        )
+                )
                 .compact();
     }
 }
